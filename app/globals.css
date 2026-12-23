@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Kavach brand palette (same values as the public site), tuned for a work tool. */
+@theme {
+  --color-ink: #1d1e27;
+  --color-steel: #4b4e53;
+  --color-paper: #edf2f4;
+  --color-fire: #c80018;
+  --color-white: #ffffff;
+  --color-ok: #1f7a4d;
+  --color-warn: #8a5a00;
+
+  --color-surface: var(--color-white);
+  --color-canvas: color-mix(in oklab, var(--color-paper) 70%, var(--color-white));
+  --color-line: color-mix(in oklab, var(--color-steel) 22%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--color-steel) 45%, transparent);
+  --color-muted: var(--color-steel);
+  --color-fire-10: color-mix(in oklab, var(--color-fire) 10%, transparent);
+  --color-ok-10: color-mix(in oklab, var(--color-ok) 12%, transparent);
+  --color-warn-10: color-mix(in oklab, var(--color-warn) 12%, transparent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fire);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-fire-10);
+  }
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  &:focus {
+    outline: 2px solid var(--color-fire);
+    outline-offset: -1px;
+    border-color: transparent;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-fire);
+  }
+  &:is(input, textarea):read-only {
+    background: var(--color-canvas);
+    color: var(--color-muted);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

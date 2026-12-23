@@ -1,0 +1,16 @@
+/node_modules
+/.next/
+/out/
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.firebase/
+firebase-debug.log
+# Service account keys
+*-firebase-adminsdk-*.json
+service-account*.json

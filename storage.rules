@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Pack shots are uploaded by the dashboard server (Admin SDK) and served through
+// download-token URLs, which don't go through these rules. Nothing else is allowed.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
